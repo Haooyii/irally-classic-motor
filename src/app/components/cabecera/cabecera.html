@@ -1,1 +1,47 @@
-<p>cabecera works!</p>
+<header class="cabecera">
+  <!-- Logo y nombre de la página -->
+  <a class="logo" routerLink="/inicio">
+    <img
+      class="logo__imagen"
+      src="images/logo.svg"
+      alt="Volante de coche clásico"
+      width="40"
+      height="40"
+    />
+    <span class="logo__texto">Classic Motor Club</span>
+  </a>
+
+  <!-- Navegación -->
+  <div class="menu">
+    <nav class="menu__nav" aria-label="Principal">
+      <ul class="menu__lista">
+        <li class="menu__item">
+          <a class="menu__enlace" routerLink="/inicio" routerLinkActive="menu__enlace--activo"
+            >Inicio</a
+          >
+        </li>
+        <li class="menu__item">
+          <a class="menu__enlace" routerLink="/vehiculos" routerLinkActive="menu__enlace--activo"
+            >Vehículos</a
+          >
+        </li>
+        <li class="menu__item">
+          <a class="menu__enlace" routerLink="/itinerario" routerLinkActive="menu__enlace--activo"
+            >Itinerario</a
+          >
+        </li>
+        <li class="menu__item">
+          <a class="menu__enlace" routerLink="/guia-estilo" routerLinkActive="menu__enlace--activo"
+            >Guía de estilo</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <a
+      class="menu__enlace menu__enlace--boton"
+      routerLink="/inscripcion"
+      routerLinkActive="menu__enlace--activo"
+      >Inscribirse</a
+    >
+  </div>
+</header>

@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
 
+import { RouterLink, RouterLinkActive } from '@angular/router';
+
 @Component({
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-cabecera',
   styleUrl: './cabecera.scss',
   templateUrl: './cabecera.html',
