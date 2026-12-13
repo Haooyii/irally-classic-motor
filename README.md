@@ -3,7 +3,7 @@
 Web oficial del **I Rally & Concentración Histórica Classic Motor**, organizado por el Classic Motor Club. Trabajo DIW-T1 de 2º DAW (Desarrollo de Interfaces Web).
 
 - **Repositorio:** https://github.com/Haooyii/irally-classic-motor
-- **Web desplegada:** _PENDIENTE: enlace de Netlify_
+- **Web desplegada:** https://irally-classic-motor.netlify.app
 
 ## Páginas
 
