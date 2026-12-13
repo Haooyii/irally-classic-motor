@@ -1,0 +1,31 @@
+<article class="tarjeta-vehiculo panel">
+  <div class="tarjeta-vehiculo__imagen">
+    <img
+      class="tarjeta-vehiculo__foto"
+      [src]="vehiculo().imagen"
+      [alt]="vehiculo().descripcionImagen"
+      width="960"
+      height="540"
+      loading="lazy"
+    />
+    <span class="tarjeta-vehiculo__dorsal">Nº {{ vehiculo().dorsal | number: '2.0-0' }}</span>
+  </div>
+
+  <div class="tarjeta-vehiculo__cuerpo">
+    <h3 class="tarjeta-vehiculo__nombre">{{ vehiculo().nombre }}</h3>
+    <span class="tarjeta-vehiculo__categoria">{{ vehiculo().categoria }}</span>
+
+    <dl class="tarjeta-vehiculo__datos">
+      <dt class="tarjeta-vehiculo__dato">Año</dt>
+      <dd class="tarjeta-vehiculo__valor">{{ vehiculo().anio }}</dd>
+      <dt class="tarjeta-vehiculo__dato">Potencia</dt>
+      <dd class="tarjeta-vehiculo__valor">{{ vehiculo().potenciaCv }} CV</dd>
+      <dt class="tarjeta-vehiculo__dato">Historial</dt>
+      <dd class="tarjeta-vehiculo__valor">{{ vehiculo().historial }}</dd>
+    </dl>
+
+    <a class="tarjeta-vehiculo__enlace" [routerLink]="['/vehiculos', vehiculo().id]">
+      Ver ficha técnica<span class="oculto"> del {{ vehiculo().nombre }}</span>
+    </a>
+  </div>
+</article>

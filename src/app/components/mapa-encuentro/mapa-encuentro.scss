@@ -1,0 +1,55 @@
+@use 'variables' as *;
+
+.mapa-encuentro {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: $radio-mediano;
+
+  &__fondo {
+    fill: #22301f;
+  }
+
+  &__rio {
+    fill: none;
+    stroke: #3a4a35;
+    stroke-width: 40;
+  }
+
+  &__calles {
+    fill: none;
+    stroke: #6b7a63;
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
+  &__plaza {
+    fill: #2e3d2a;
+    stroke: #6b7a63;
+  }
+
+  &__texto {
+    font-family: $fuente-texto;
+    font-size: 13px;
+    text-anchor: middle;
+    fill: $color-marfil-suave;
+  }
+
+  &__texto--rio {
+    fill: #8fa087;
+  }
+
+  &__punto {
+    fill: #c2475a;
+    stroke: $color-marfil;
+    stroke-width: 3;
+  }
+
+  &__letra {
+    font-family: $fuente-texto;
+    font-weight: 600;
+    font-size: 13px;
+    text-anchor: middle;
+    fill: $color-marfil;
+  }
+}

@@ -1,0 +1,49 @@
+@use 'variables' as *;
+
+.mapa-ruta {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: $radio-mediano;
+
+  &__fondo {
+    fill: #22301f;
+  }
+
+  &__rio {
+    fill: none;
+    stroke: #344430;
+    stroke-width: 18;
+  }
+
+  &__recorrido {
+    fill: none;
+    stroke: $color-cuero-tan;
+    stroke-width: 4;
+  }
+
+  &__salida {
+    fill: #c2475a;
+    stroke: $color-marfil;
+    stroke-width: 2.5;
+  }
+
+  &__etapa {
+    fill: $color-verde;
+    stroke: $color-marfil;
+    stroke-width: 2;
+  }
+
+  &__texto,
+  &__numero {
+    font-family: $fuente-texto;
+    font-size: 14px;
+    text-anchor: middle;
+    fill: $color-marfil;
+  }
+
+  &__texto {
+    font-size: 12px;
+    fill: $color-marfil-suave;
+  }
+}

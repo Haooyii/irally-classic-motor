@@ -1,0 +1,85 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.tarjeta-vehiculo {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+
+  &__imagen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: $color-panel-claro; // se ve mientras carga la foto
+  }
+
+  // object-fit: cover recorta la foto para llenar el hueco 16:9 sin deformarla
+  &__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__dorsal {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    padding: 0.1rem 0.55rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    color: $color-tinta;
+    background: $color-marfil;
+    border-radius: 2px;
+  }
+
+  &__cuerpo {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem 1.3rem;
+  }
+
+  &__nombre {
+    font-size: 1.4rem;
+  }
+
+  &__categoria {
+    justify-self: start;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.85rem;
+    background: $color-verde;
+    border: 1px solid $color-verde-claro;
+    border-radius: 2px;
+  }
+
+  &__datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.15rem $espacio-2;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__dato {
+    color: $color-marfil-suave;
+  }
+
+  &__valor {
+    margin: 0;
+  }
+
+  &__enlace {
+    position: relative;
+    z-index: 1; // por encima del pespunte del panel
+    justify-self: start;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: $color-cuero-tan;
+    text-underline-offset: 3px;
+  }
+}

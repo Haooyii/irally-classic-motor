@@ -1,0 +1,26 @@
+<div
+  class="cronometro"
+  role="img"
+  aria-label="Cronómetro clásico que marca las 09:00, hora de salida"
+>
+  <svg class="cronometro__esfera" viewBox="0 0 200 200" aria-hidden="true">
+    @for (marca of marcas; track $index) {
+      <line
+        class="cronometro__marca"
+        [class.cronometro__marca--grande]="marca.esGrande"
+        [attr.x1]="marca.x1"
+        [attr.y1]="marca.y1"
+        [attr.x2]="marca.x2"
+        [attr.y2]="marca.y2"
+      />
+      @if (marca.numero; as n) {
+        <text class="cronometro__numero" [attr.x]="n.x" [attr.y]="n.y">{{ n.texto }}</text>
+      }
+    }
+    <text class="cronometro__marca-reloj" x="100" y="130">CLASSIC MOTOR</text>
+    <text class="cronometro__salida" x="100" y="144">SALIDA 09:00</text>
+    <line class="cronometro__horaria" x1="100" y1="100" x2="100" y2="38" />
+    <line class="cronometro__aguja" x1="100" y1="112" x2="100" y2="22" />
+    <circle class="cronometro__eje" cx="100" cy="100" r="6" />
+  </svg>
+</div>
