@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -8,4 +8,15 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './cabecera.scss',
   templateUrl: './cabecera.html',
 })
-export class Cabecera {}
+export class Cabecera {
+  // true = menú desplegado (solo tiene efecto en móvil)
+  menuAbierto = signal(false);
+
+  alternarMenu() {
+    this.menuAbierto.update((abierto) => !abierto);
+  }
+
+  cerrarMenu() {
+    this.menuAbierto.set(false);
+  }
+}

@@ -1,0 +1,20 @@
+@use 'variables' as *;
+
+.pie {
+  background: #120e0b;
+  border-top: 2px solid $color-cromo-oscuro;
+
+  &__interior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $espacio-2 $espacio-4;
+    padding-block: 1.75rem;
+  }
+
+  &__texto {
+    margin: 0;
+    font-size: 0.95rem;
+    color: $color-marfil-suave;
+  }
+}

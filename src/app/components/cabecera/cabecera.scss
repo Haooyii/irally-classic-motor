@@ -1,1 +1,156 @@
+@use 'variables' as *;
+@use 'mixins' as *;
 
+// Móvil: logo + botón "Menú" que despliega los enlaces
+// Tablet: dos filas (logo + Inscribirse / enlaces)
+// Escritorio: una sola fila
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  @include madera-nogal;
+  border-bottom: 2px solid $color-cromo-oscuro;
+
+  &__interior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $espacio-1 $espacio-3;
+    padding-block: 0.7rem;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+
+    @include escritorio {
+      display: flex;
+      flex-wrap: nowrap;
+    }
+  }
+
+  &__boton-menu {
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    font: 500 0.95rem $fuente-texto;
+    color: $color-marfil;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid $color-cromo-oscuro;
+    border-radius: $radio-pequeno;
+    cursor: pointer;
+
+    @include tablet {
+      display: none;
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+
+  &__texto {
+    font-family: $fuente-titulos;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+.menu {
+  display: none;
+  width: 100%;
+  gap: 0.75rem;
+  padding-bottom: $espacio-1;
+
+  // En móvil solo se ve cuando la cabecera está abierta
+  .cabecera--abierta & {
+    display: grid;
+
+    @include tablet {
+      display: contents;
+    }
+  }
+
+  // Desde tablet, el menú "desaparece" como caja y sus hijos van a la rejilla de la cabecera
+  @include tablet {
+    display: contents;
+  }
+
+  &__lista {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem $espacio-2;
+    }
+  }
+
+  &__nav {
+    @include tablet {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      padding-top: 0.4rem;
+      border-top: 1px solid rgba($color-marfil-suave, 0.2);
+    }
+
+    @include escritorio {
+      margin-left: auto;
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+
+  &__enlace {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: $espacio-1 0.6rem;
+    font-size: 1.05rem;
+    color: $color-marfil-suave;
+    text-decoration: none;
+    border-radius: $radio-pequeno;
+
+    &:hover {
+      color: $color-marfil;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    @include tablet {
+      min-height: 0;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  &__enlace--activo {
+    color: $color-marfil;
+    box-shadow: inset 3px 0 0 $color-cuero-tan;
+
+    @include tablet {
+      box-shadow: inset 0 -2px 0 $color-cuero-tan;
+    }
+  }
+
+  &__inscribirse {
+    font-weight: 600;
+
+    @include tablet {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0.45rem 1.1rem;
+    }
+
+    @include escritorio {
+      margin-left: $espacio-3;
+    }
+  }
+}
