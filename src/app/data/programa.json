@@ -1,0 +1,17 @@
+{
+  "actividades": [
+    { "hora": "08:00", "titulo": "Verificaciones técnicas", "descripcion": "Documentación, dorsales y revisión de seguridad en el parque cerrado." },
+    { "hora": "08:40", "titulo": "Briefing de pilotos y copilotos", "descripcion": "Entrega de roadbooks y hojas de control." },
+    { "hora": "09:00", "titulo": "Salida del primer coche", "descripcion": "Salidas cada minuto por orden de dorsal.", "etiqueta": "CH1", "tipo": "control" },
+    { "hora": "09:25", "titulo": "Etapa 1: Puerto de la Cruz", "descripcion": "Media impuesta de 48 km/h.", "etiqueta": "Regularidad", "tipo": "tramo" },
+    { "hora": "12:10", "titulo": "Reagrupamiento y comida", "descripcion": "Restaurante del embalse.", "etiqueta": "CH2", "tipo": "control" },
+    { "hora": "14:30", "titulo": "Etapa 2: Valle del Río", "descripcion": "Media impuesta de 42 km/h.", "etiqueta": "Regularidad", "tipo": "tramo" },
+    { "hora": "17:30", "titulo": "Concentración abierta al público", "descripcion": "Exposición de todos los vehículos en la Plaza Mayor." },
+    { "hora": "19:00", "titulo": "Entrega de premios", "descripcion": "Clasificación general y premio a la mejor restauración." }
+  ],
+  "etapas": [
+    { "numero": 1, "nombre": "Puerto de la Cruz", "km": 64, "descripcion": "Regularidad a 48 km/h, 2 controles secretos" },
+    { "numero": 2, "nombre": "Valle del Río", "km": 78, "descripcion": "Regularidad a 42 km/h, 3 controles secretos" },
+    { "numero": 3, "nombre": "Regreso a la plaza", "km": 44, "descripcion": "Enlace sin cronometrar" }
+  ]
+}
