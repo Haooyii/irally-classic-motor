@@ -1,1 +1,121 @@
-<p>guia-estilo works!</p>
+<div class="pagina contenedor guia">
+  <header class="seccion__cabecera">
+    <h1 class="seccion__titulo">Guía de estilo</h1>
+    <p class="seccion__subtitulo">
+      Los tokens de diseño en vivo: colores, tipografía, botones en todos sus estados y componentes
+      base.
+    </p>
+  </header>
+
+  <!-- Paleta -->
+  <section class="seccion" aria-labelledby="titulo-paleta">
+    <h2 class="guia__subtitulo" id="titulo-paleta">Paleta</h2>
+    <ul class="paleta">
+      @for (color of colores; track color.clase) {
+        <li class="muestra">
+          <span
+            class="muestra__color"
+            [class]="'muestra__color muestra__color--' + color.clase"
+          ></span>
+          <span class="muestra__nombre">{{ color.nombre }}</span>
+          <code class="muestra__hex">{{ color.hex }}</code>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- Tipografía -->
+  <section class="seccion" aria-labelledby="titulo-tipografia">
+    <h2 class="guia__subtitulo" id="titulo-tipografia">Tipografía</h2>
+    <div class="tipografia panel">
+      <div class="tipografia__fila">
+        <span class="tipografia__etiqueta">H1 · Marcellus 64</span>
+        <span class="tipografia__h1">Jaguar E-Type</span>
+      </div>
+      <div class="tipografia__fila">
+        <span class="tipografia__etiqueta">H2 · Marcellus 32</span>
+        <span class="tipografia__h2">Etapa 1: Puerto de la Cruz</span>
+      </div>
+      <div class="tipografia__fila">
+        <span class="tipografia__etiqueta">Texto · Jost 16</span>
+        <span>Salidas cada minuto por orden de dorsal desde la Plaza Mayor.</span>
+      </div>
+      <div class="tipografia__fila">
+        <span class="tipografia__etiqueta">Dato · Jost 500 tabular</span>
+        <span class="tipografia__dato">09:25 · 48 km/h · 265 CV</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botones -->
+  <section class="seccion" aria-labelledby="titulo-botones">
+    <h2 class="guia__subtitulo" id="titulo-botones">Botones</h2>
+    <div class="estados panel">
+      <div class="estados__desplazable">
+        <table class="estados__tabla">
+          <thead>
+            <tr>
+              <th class="estados__cabecera" scope="col"><span class="oculto">Botón</span></th>
+              @for (estado of estados; track estado.nombre) {
+                <th class="estados__cabecera" scope="col">{{ estado.nombre }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (boton of botones; track boton.nombre) {
+              <tr>
+                <th class="estados__cabecera" scope="row">{{ boton.nombre }}</th>
+                @for (estado of estados; track estado.nombre) {
+                  <td class="estados__celda">
+                    <button
+                      type="button"
+                      [class]="'boton ' + boton.clase + ' ' + estado.clase"
+                      [disabled]="estado.nombre === 'Disabled'"
+                    >
+                      {{ boton.texto }}
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="seccion__subtitulo">
+      La fila "Normal" también es interactiva: pasa el ratón, pulsa o usa el tabulador.
+    </p>
+  </section>
+
+  <!-- Componentes base -->
+  <section class="seccion" aria-labelledby="titulo-componentes">
+    <h2 class="guia__subtitulo" id="titulo-componentes">Componentes base</h2>
+    <div class="guia__componentes">
+      <app-tarjeta-vehiculo [vehiculo]="ejemplo" />
+
+      <div class="guia__formulario panel">
+        <div class="campo">
+          <label class="campo__etiqueta" for="guia-normal">Campo normal</label>
+          <input class="campo__control" id="guia-normal" placeholder="Texto de ejemplo" />
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="guia-error">
+            Campo con error <span class="campo__obligatorio">*</span>
+          </label>
+          <input
+            class="campo__control campo__control--error"
+            id="guia-error"
+            value="lucia@correo"
+            aria-invalid="true"
+            aria-describedby="guia-error-texto"
+          />
+          <p class="campo__error" id="guia-error-texto">El correo no es válido.</p>
+        </div>
+        <div class="guia__etiquetas">
+          <span class="guia__etiqueta guia__etiqueta--verde">Regularidad</span>
+          <span class="guia__etiqueta guia__etiqueta--burdeos">CH1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

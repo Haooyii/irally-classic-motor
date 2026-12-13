@@ -1,0 +1,189 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.guia {
+  gap: 2.5rem;
+
+  &__subtitulo {
+    font-size: 1.5rem;
+  }
+
+  &__componentes {
+    display: grid;
+    gap: 1.25rem;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include escritorio {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  &__formulario {
+    display: grid;
+    align-content: start;
+    gap: $espacio-2;
+    padding: $espacio-3 1.4rem;
+  }
+
+  &__etiquetas {
+    display: flex;
+    gap: $espacio-1;
+  }
+
+  &__etiqueta {
+    padding: 0 0.45rem;
+    font-size: 0.8rem;
+    border-radius: 2px;
+  }
+
+  &__etiqueta--verde {
+    background: $color-verde;
+    border: 1px solid $color-verde-claro;
+  }
+
+  &__etiqueta--burdeos {
+    background: $color-burdeos;
+  }
+}
+
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.muestra {
+  display: grid;
+  overflow: hidden;
+  background: $color-panel;
+  border: 1px solid #3c2f25;
+  border-radius: $radio-mediano;
+
+  &__color {
+    display: block;
+    height: 70px;
+  }
+
+  // Un modificador por token: el color sale directamente de _variables.scss
+  &__color--nogal {
+    background: $color-nogal;
+  }
+  &__color--cuero-negro {
+    background: $color-cuero-negro;
+  }
+  &__color--panel {
+    background: $color-panel;
+  }
+  &__color--cromo {
+    background: $color-cromo;
+  }
+  &__color--marfil {
+    background: $color-marfil;
+  }
+  &__color--cuero-tan {
+    background: $color-cuero-tan;
+  }
+  &__color--laton {
+    background: $color-laton;
+  }
+  &__color--verde {
+    background: $color-verde;
+  }
+  &__color--burdeos {
+    background: $color-burdeos;
+  }
+
+  &__nombre {
+    padding: $espacio-1 0.7rem 0;
+    font-size: 0.9rem;
+  }
+
+  &__hex {
+    padding: 0 0.7rem $espacio-1;
+    font-size: 0.85rem;
+    color: $color-marfil-suave;
+  }
+}
+
+.tipografia {
+  display: grid;
+  gap: $espacio-2;
+  padding: $espacio-3 1.4rem;
+
+  &__fila {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: $espacio-2;
+    border-top: 1px solid rgba($color-marfil-suave, 0.15);
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    @include tablet {
+      grid-template-columns: 180px 1fr;
+      align-items: baseline;
+    }
+  }
+
+  &__etiqueta {
+    font-size: 0.85rem;
+    color: $color-marfil-suave;
+  }
+
+  &__h1 {
+    font-family: $fuente-titulos;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.05;
+  }
+
+  &__h2 {
+    font-family: $fuente-titulos;
+    font-size: 2rem;
+  }
+
+  &__dato {
+    font-weight: 500;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: $color-cuero-tan;
+  }
+}
+
+// La tabla de estados se desplaza en horizontal en móvil
+.estados {
+  padding: $espacio-3 1.4rem;
+
+  // El scroll va en un div interior: si lo tuviera el panel, el pespunte (::after)
+  // se desplazaría con la tabla y cortaría los botones por la mitad
+  &__desplazable {
+    position: relative;
+    z-index: 1;
+    overflow-x: auto;
+  }
+
+  &__tabla {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+  }
+
+  &__cabecera {
+    padding: 0 0.75rem 0.75rem 0;
+    font-weight: 400;
+    font-size: 0.9rem;
+    text-align: left;
+    color: $color-marfil-suave;
+  }
+
+  &__celda {
+    padding: $espacio-1 0.75rem $espacio-1 0;
+  }
+}
