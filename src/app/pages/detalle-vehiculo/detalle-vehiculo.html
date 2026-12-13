@@ -1,1 +1,56 @@
-<p>detalle-vehiculo works!</p>
+<div class="pagina contenedor">
+  <a class="ficha__volver" routerLink="/vehiculos">← Volver al catálogo</a>
+
+  <article class="ficha">
+    <h1 class="ficha__titulo">{{ vehiculo().nombre }}</h1>
+
+    <figure class="ficha__imagen">
+      <img
+        class="ficha__foto"
+        [src]="vehiculo().imagen"
+        [alt]="vehiculo().descripcionImagen"
+        width="960"
+        height="600"
+      />
+      <span class="ficha__dorsal">Nº {{ vehiculo().dorsal | number: '2.0-0' }}</span>
+      <figcaption class="ficha__credito">
+        <a
+          class="ficha__credito-enlace"
+          [href]="vehiculo().urlCredito"
+          target="_blank"
+          rel="noopener"
+        >
+          {{ vehiculo().creditoImagen }}
+        </a>
+      </figcaption>
+    </figure>
+
+    <!-- Placa técnica cromada con remaches -->
+    <section class="placa" aria-labelledby="titulo-placa">
+      <div class="placa__cabecera">
+        <h2 class="placa__titulo" id="titulo-placa">Ficha técnica</h2>
+        <span class="placa__categoria">{{ vehiculo().categoria }}</span>
+      </div>
+      <dl class="placa__datos">
+        <dt class="placa__dato">Año</dt>
+        <dd class="placa__valor">{{ vehiculo().anio }}</dd>
+        <dt class="placa__dato">Motor</dt>
+        <dd class="placa__valor">{{ vehiculo().motor }}</dd>
+        <dt class="placa__dato">Cilindrada</dt>
+        <dd class="placa__valor">{{ vehiculo().cilindradaCc }} cc</dd>
+        <dt class="placa__dato">Potencia</dt>
+        <dd class="placa__valor">{{ vehiculo().potenciaCv }} CV</dd>
+        <dt class="placa__dato">Peso</dt>
+        <dd class="placa__valor">{{ vehiculo().pesoKg }} kg</dd>
+        <dt class="placa__dato">Velocidad máxima</dt>
+        <dd class="placa__valor">{{ vehiculo().velocidadMaxima }} km/h</dd>
+      </dl>
+    </section>
+
+    <section class="ficha__historia panel" aria-labelledby="titulo-historial">
+      <h2 class="ficha__subtitulo" id="titulo-historial">Historial</h2>
+      <p class="ficha__texto">{{ vehiculo().historia }}</p>
+      <p class="ficha__texto ficha__texto--suave">Piloto y copiloto: {{ vehiculo().equipo }}</p>
+    </section>
+  </article>
+</div>

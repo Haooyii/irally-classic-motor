@@ -1,0 +1,175 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$color-remache: #6f7377;
+
+.ficha {
+  display: grid;
+  gap: $espacio-3;
+
+  // Variante A: título arriba a todo el ancho; foto y placa a la misma altura
+  @include tablet {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: stretch;
+  }
+
+  &__volver {
+    justify-self: start;
+    color: $color-cuero-tan;
+    text-underline-offset: 3px;
+  }
+
+  &__titulo {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.05;
+
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__imagen {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: $color-panel-claro;
+    border-radius: $radio-mediano;
+
+    @include tablet {
+      aspect-ratio: auto;
+      min-height: 320px;
+    }
+  }
+
+  &__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    // En tablet la foto se estira a la altura de la placa
+    @include tablet {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  // Crédito obligatorio de la licencia, sobre la foto abajo a la derecha
+  &__credito {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    background: rgba($color-cuero-negro, 0.8);
+    border-top-left-radius: $radio-pequeno;
+  }
+
+  &__credito-enlace {
+    color: $color-marfil-suave;
+  }
+
+  &__dorsal {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    padding: 0.1rem 0.55rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: $color-tinta;
+    background: $color-marfil;
+    border-radius: 2px;
+  }
+
+  &__historia {
+    display: grid;
+    gap: 0.6rem;
+    padding: $espacio-3 1.6rem;
+
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__subtitulo {
+    font-size: 1.5rem;
+  }
+
+  &__texto {
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  &__texto--suave {
+    color: $color-marfil-suave;
+  }
+}
+
+.placa {
+  padding: 1.4rem 1.6rem;
+  color: $color-tinta;
+  border: 1px solid $color-remache;
+  border-radius: 6px;
+  // 4 remaches (uno por esquina) + metal cepillado
+  background:
+    radial-gradient(circle at 12px 12px, $color-remache 0 3px, transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) 12px, $color-remache 0 3px, transparent 4px),
+    radial-gradient(circle at 12px calc(100% - 12px), $color-remache 0 3px, transparent 4px),
+    radial-gradient(
+      circle at calc(100% - 12px) calc(100% - 12px),
+      $color-remache 0 3px,
+      transparent 4px
+    ),
+    linear-gradient(135deg, #eceeef, #bfc4c7 45%, #e1e4e6 62%, #b0b5b9);
+
+  &__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $espacio-1 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+
+  &__titulo {
+    font-size: 1.2rem;
+  }
+
+  // Categoría "grabada" en el metal: sin relleno, con sombra interior
+  &__categoria {
+    padding: 0.1rem 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba($color-tinta, 0.55);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 1px rgba($color-tinta, 0.35),
+      0 1px 0 rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  &__datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__dato,
+  &__valor {
+    padding-block: 0.35rem;
+    border-top: 1px solid rgba($color-tinta, 0.18);
+  }
+
+  &__dato {
+    padding-right: 1.25rem;
+    color: #4a3c2e;
+  }
+
+  &__valor {
+    margin: 0;
+    font-weight: 500;
+  }
+}
