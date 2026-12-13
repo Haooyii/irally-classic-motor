@@ -1,59 +1,52 @@
-# IRally
+# I Rally & Concentración Histórica Classic Motor
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Web oficial del **I Rally & Concentración Histórica Classic Motor**, organizado por el Classic Motor Club. Trabajo DIW-T1 de 2º DAW (Desarrollo de Interfaces Web).
 
-## Development server
+- **Repositorio:** https://github.com/Haooyii/irally-classic-motor
+- **Web desplegada:** _PENDIENTE: enlace de Netlify_
 
-To start a local development server, run:
+## Páginas
+
+| Ruta | Contenido |
+|---|---|
+| `/inicio` | Banner del evento, vehículos destacados y mapa del punto de encuentro |
+| `/vehiculos` | Catálogo filtrable en tiempo real (búsqueda, década y categoría) |
+| `/vehiculos/:id` | Ficha técnica: año, categoría, motor, potencia e historial |
+| `/itinerario` | Cronograma de la jornada y mapa de las etapas |
+| `/inscripcion` | Formulario de piloto y vehículo con validación |
+| `/guia-estilo` | Tokens de diseño en vivo: paleta, tipografía, botones en todos sus estados y componentes base |
+
+## Tecnologías
+
+- **Angular 22** con standalone components, `provideRouter` con lazy loading, `inject()` y el nuevo control flow (`@if`, `@for`).
+- **Signals** (`signal`, `computed`) para el filtro del catálogo y el formulario.
+- **Mock JSON** local en `src/app/data/`.
+- **SCSS modular** con BEM: los tokens están en `src/styles/_variables.scss` y los parciales en `src/styles/`.
+- **Mobile-first** con puntos de ruptura en 375, 768 y 1440 px.
+
+## Cómo ejecutarlo
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Después, abre http://localhost:4200.
 
-## Code scaffolding
+## Declaración de uso de IA
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+El detalle de cada ayuda está en [`AI-LOG.md`](AI-LOG.md).
 
-```bash
-ng generate component component-name
-```
+| Herramienta | Para qué se usó | Qué hice / validé yo |
+|---|---|---|
+| Stitch | Generar un primer design system (*Heritage Rally Dark*), que después descarté | Lo comparé con otras propuestas y elegí otra dirección |
+| Claude Code | Proponer direcciones visuales y hacer una maqueta HTML de referencia (dirección *Salpicadero*), que no se usa como código del proyecto | Elegí la dirección y pedí cambios de márgenes, título y etiqueta de categoría |
+| Gemini | Generar el SVG del logo (volante) | Elegí la idea y comprobé el resultado |
+| Claude Code | Orientación sobre estructura, rutas y BEM; configuración de Prettier | Creé el proyecto, las páginas base, las rutas y el HTML de la cabecera |
+| Claude Code | Escribió la mayor parte del código: estilos SCSS, modelos, mock JSON, servicios, resolver, páginas, componentes y formulario. También buscó las fotos con licencia libre (Wikimedia Commons) | Revisé el código y lo estudié con una guía propia; pedí fotos reales; detecté fallos de diseño en el navegador (formulario, tabla de botones y desbordamiento) y comprobé los arreglos |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Las fotos de los vehículos son de Wikimedia Commons. El autor y la licencia de cada una aparecen en su ficha técnica.
 
-```bash
-ng generate --help
-```
+## Cláusula
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+«El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
