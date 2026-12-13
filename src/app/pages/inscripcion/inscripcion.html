@@ -1,1 +1,187 @@
-<p>inscripcion works!</p>
+<div class="pagina contenedor">
+  <header class="seccion__cabecera">
+    <h1 class="seccion__titulo">Inscripción</h1>
+    <p class="seccion__subtitulo">
+      Quedan 18 plazas. Los campos con <span class="campo__obligatorio">*</span> son obligatorios.
+    </p>
+  </header>
+
+  <form class="formulario panel" novalidate (submit)="enviar($event)" (reset)="vaciar()">
+    <!-- Piloto -->
+    <fieldset class="formulario__grupo">
+      <legend class="formulario__leyenda">Piloto</legend>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="nombre">
+          Nombre y apellidos <span class="campo__obligatorio">*</span>
+        </label>
+        <input
+          class="campo__control"
+          [class.campo__control--error]="error('nombre')"
+          id="nombre"
+          autocomplete="name"
+          [value]="datos().nombre"
+          (input)="actualizar('nombre', $event)"
+          [attr.aria-invalid]="!!error('nombre')"
+          aria-describedby="error-nombre"
+        />
+        <p class="campo__error" id="error-nombre">{{ error('nombre') }}</p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="email">
+          Correo electrónico <span class="campo__obligatorio">*</span>
+        </label>
+        <input
+          class="campo__control"
+          [class.campo__control--error]="error('email')"
+          id="email"
+          type="email"
+          autocomplete="email"
+          [value]="datos().email"
+          (input)="actualizar('email', $event)"
+          [attr.aria-invalid]="!!error('email')"
+          aria-describedby="error-email"
+        />
+        <p class="campo__error" id="error-email">{{ error('email') }}</p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="telefono">Teléfono</label>
+        <input
+          class="campo__control"
+          [class.campo__control--error]="error('telefono')"
+          id="telefono"
+          type="tel"
+          placeholder="600 123 456"
+          [value]="datos().telefono"
+          (input)="actualizar('telefono', $event)"
+          [attr.aria-invalid]="!!error('telefono')"
+          aria-describedby="error-telefono"
+        />
+        <p class="campo__error" id="error-telefono">{{ error('telefono') }}</p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="copiloto">Copiloto</label>
+        <input
+          class="campo__control"
+          id="copiloto"
+          placeholder="Nombre del copiloto"
+          [value]="datos().copiloto"
+          (input)="actualizar('copiloto', $event)"
+        />
+      </div>
+    </fieldset>
+
+    <!-- Vehículo -->
+    <fieldset class="formulario__grupo">
+      <legend class="formulario__leyenda">Vehículo</legend>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="vehiculo">
+          Marca y modelo <span class="campo__obligatorio">*</span>
+        </label>
+        <input
+          class="campo__control"
+          [class.campo__control--error]="error('vehiculo')"
+          id="vehiculo"
+          [value]="datos().vehiculo"
+          (input)="actualizar('vehiculo', $event)"
+          [attr.aria-invalid]="!!error('vehiculo')"
+          aria-describedby="error-vehiculo"
+        />
+        <p class="campo__error" id="error-vehiculo">{{ error('vehiculo') }}</p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="anio">
+          Año <span class="campo__obligatorio">*</span>
+        </label>
+        <input
+          class="campo__control"
+          [class.campo__control--error]="error('anio')"
+          id="anio"
+          inputmode="numeric"
+          [value]="datos().anio"
+          (input)="actualizar('anio', $event)"
+          [attr.aria-invalid]="!!error('anio')"
+          aria-describedby="error-anio"
+        />
+        <p class="campo__error" id="error-anio">{{ error('anio') }}</p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="categoria">
+          Categoría <span class="campo__obligatorio">*</span>
+        </label>
+        <select
+          class="campo__control"
+          [class.campo__control--error]="error('categoria')"
+          id="categoria"
+          (change)="actualizar('categoria', $event)"
+          [attr.aria-invalid]="!!error('categoria')"
+          aria-describedby="error-categoria"
+        >
+          <option value="" [selected]="datos().categoria === ''">Elige una</option>
+          @for (categoria of categorias; track categoria) {
+            <option [value]="categoria" [selected]="datos().categoria === categoria">
+              {{ categoria }}
+            </option>
+          }
+        </select>
+        <p class="campo__error" id="error-categoria">{{ error('categoria') }}</p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="matricula">
+          Matrícula <span class="campo__obligatorio">*</span>
+        </label>
+        <input
+          class="campo__control"
+          [class.campo__control--error]="error('matricula')"
+          id="matricula"
+          [value]="datos().matricula"
+          (input)="actualizar('matricula', $event)"
+          [attr.aria-invalid]="!!error('matricula')"
+          aria-describedby="error-matricula"
+        />
+        <p class="campo__error" id="error-matricula">{{ error('matricula') }}</p>
+      </div>
+
+      <div class="formulario__casilla">
+        <input
+          class="formulario__check"
+          id="reglamento"
+          type="checkbox"
+          [checked]="datos().aceptaReglamento"
+          (change)="actualizarCasilla($event)"
+          aria-describedby="error-reglamento"
+        />
+        <label for="reglamento">
+          Acepto el reglamento del rally y confirmo que el vehículo tiene la ITV en vigor
+          <span class="campo__obligatorio">*</span>
+        </label>
+      </div>
+      <p class="campo__error formulario__completo" id="error-reglamento">
+        {{ error('aceptaReglamento') }}
+      </p>
+    </fieldset>
+
+    <div class="formulario__acciones">
+      <button class="boton boton--cromo" type="submit">Enviar inscripción</button>
+      <button class="boton boton--cuero" type="reset">Vaciar formulario</button>
+    </div>
+
+    <div aria-live="polite">
+      @if (enviado()) {
+        <p class="formulario__exito">
+          Inscripción enviada, {{ datos().nombre }}. Te llegará la confirmación con tu dorsal por
+          correo.
+        </p>
+      } @else if (intentoEnviar() && !esValido()) {
+        <p class="formulario__aviso">Revisa los campos marcados en rojo.</p>
+      }
+    </div>
+  </form>
+</div>

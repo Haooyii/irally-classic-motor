@@ -1,0 +1,76 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.formulario {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 860px;
+  padding: $espacio-3 1.4rem 1.75rem;
+
+  // El panel tiene un pespunte absoluto: subimos el contenido para poder pulsarlo
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__grupo {
+    display: grid;
+    gap: $espacio-2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    @include tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__leyenda {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-family: $fuente-titulos;
+    font-size: 1.35rem;
+  }
+
+  &__casilla {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    grid-column: 1 / -1;
+  }
+
+  &__check {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    accent-color: $color-cuero-tan;
+  }
+
+  &__completo {
+    grid-column: 1 / -1;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__exito,
+  &__aviso {
+    margin: 0;
+    padding: $espacio-2 1.25rem;
+    border-radius: $radio-pequeno;
+  }
+
+  &__exito {
+    background: $color-verde;
+    border: 1px solid $color-verde-claro;
+  }
+
+  &__aviso {
+    color: $color-burdeos-claro;
+    border: 1px solid $color-burdeos-claro;
+  }
+}
