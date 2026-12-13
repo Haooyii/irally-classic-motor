@@ -12,13 +12,20 @@
 
   &__imagen {
     position: relative;
+    overflow: hidden; // nada de la foto puede salir del hueco 16:9
     aspect-ratio: 16 / 9;
+    // La foto va DENTRO del pespunte (que está a 6px del borde): 12px de cuero alrededor
+    margin: 12px 12px 0;
+    border-radius: $radio-pequeno;
     background: $color-panel-claro; // se ve mientras carga la foto
   }
 
   // object-fit: cover recorta la foto para llenar el hueco 16:9 sin deformarla
+  // La foto se pega a los 4 bordes del hueco. Con solo height: 100%, las fotos más
+  // altas que 16:9 (las de 4:3) crecían hacia abajo y tapaban el texto de la tarjeta.
   &__foto {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

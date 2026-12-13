@@ -15,6 +15,11 @@
   &--ancho {
     max-width: none;
   }
+
+  // Para páginas de una sola columna (formulario): 860px de contenido + margen lateral
+  &--estrecho {
+    max-width: calc(860px + 2 * #{$espacio-4});
+  }
 }
 
 // Bloque "pagina": separación vertical de las páginas interiores
