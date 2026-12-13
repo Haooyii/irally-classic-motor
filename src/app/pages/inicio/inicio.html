@@ -1,1 +1,74 @@
-<p>inicio works!</p>
+<!-- Banner del evento -->
+<section class="banner" aria-labelledby="titulo-banner">
+  <div class="banner__interior contenedor">
+    <div class="banner__texto">
+      <h1 class="banner__titulo" id="titulo-banner">
+        I Rally &amp; Concentración Histórica Classic Motor
+      </h1>
+      <p class="banner__entradilla">
+        Una jornada de regularidad para automóviles de época: tres etapas por carreteras de montaña
+        y una concentración abierta al público al final del día.
+      </p>
+      <ul class="banner__datos">
+        <li class="banner__dato">
+          <span class="banner__etiqueta">Fecha</span>
+          <strong class="banner__valor">Sábado 17 abril 2027</strong>
+        </li>
+        <li class="banner__dato">
+          <span class="banner__etiqueta">Salida</span>
+          <strong class="banner__valor">09:00, Plaza Mayor</strong>
+        </li>
+        <li class="banner__dato">
+          <span class="banner__etiqueta">Recorrido</span>
+          <strong class="banner__valor">186 km</strong>
+        </li>
+      </ul>
+      <div class="banner__acciones">
+        <a class="boton boton--cromo" routerLink="/inscripcion">Inscribir mi vehículo</a>
+        <a class="boton boton--cuero" routerLink="/itinerario">Ver el programa</a>
+      </div>
+    </div>
+    <app-cronometro />
+  </div>
+</section>
+
+<div class="inicio contenedor">
+  <!-- Vehículos destacados -->
+  <section class="seccion" aria-labelledby="titulo-destacados">
+    <div class="seccion__cabecera">
+      <h2 class="seccion__titulo" id="titulo-destacados">Vehículos destacados</h2>
+      <p class="seccion__subtitulo">
+        Tres de los {{ total }} coches inscritos. El catálogo completo tiene la ficha técnica de
+        cada uno.
+      </p>
+    </div>
+    <div class="inicio__tarjetas">
+      @for (vehiculo of destacados; track vehiculo.id) {
+        <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+      }
+    </div>
+  </section>
+
+  <!-- Mapa del punto de encuentro -->
+  <section class="seccion" aria-labelledby="titulo-mapa">
+    <div class="seccion__cabecera">
+      <h2 class="seccion__titulo" id="titulo-mapa">Punto de encuentro</h2>
+      <p class="seccion__subtitulo">
+        Verificaciones técnicas desde las 08:00 junto al parque cerrado.
+      </p>
+    </div>
+    <div class="inicio__mapa">
+      <app-mapa-encuentro />
+      <article class="inicio__lugar panel">
+        <h3 class="inicio__lugar-titulo">Plaza Mayor</h3>
+        <p class="inicio__lugar-texto">
+          Parque cerrado y verificaciones desde las 08:00. Briefing de pilotos a las 08:40.
+        </p>
+        <p class="inicio__lugar-texto">40.4168, −3.7038</p>
+        <a class="boton boton--cuero inicio__lugar-boton" routerLink="/itinerario"
+          >Ver la ruta completa</a
+        >
+      </article>
+    </div>
+  </section>
+</div>

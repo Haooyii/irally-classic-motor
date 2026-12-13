@@ -1,0 +1,117 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.banner {
+  @include madera-nogal(#2c1a10);
+  border-bottom: 3px solid $color-cromo-oscuro;
+
+  &__interior {
+    display: grid;
+    align-items: center;
+    gap: $espacio-4;
+    padding-block: 2.5rem $espacio-5;
+
+    @include tablet {
+      grid-template-columns: 1.15fr 1fr;
+      padding-block: 3.5rem 4rem;
+    }
+  }
+
+  &__texto {
+    min-width: 0;
+  }
+
+  &__titulo {
+    margin-bottom: $espacio-2;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.05;
+  }
+
+  &__entradilla {
+    max-width: 42ch;
+    margin: 0 0 $espacio-3;
+    font-weight: 300;
+    font-size: 1.15rem;
+  }
+
+  &__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-3;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__dato {
+    display: grid;
+  }
+
+  &__etiqueta {
+    font-size: 0.85rem;
+    color: $color-marfil-suave;
+  }
+
+  &__valor {
+    font-weight: 500;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+.inicio {
+  display: grid;
+  gap: $espacio-5;
+  padding-block: 2.5rem 4rem;
+
+  &__tarjetas {
+    display: grid;
+    gap: 1.25rem;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include escritorio {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__mapa {
+    display: grid;
+    gap: 1.25rem;
+
+    @include tablet {
+      grid-template-columns: 1.6fr 1fr;
+    }
+  }
+
+  &__lugar {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: $espacio-3;
+  }
+
+  &__lugar-titulo {
+    font-size: 1.35rem;
+  }
+
+  &__lugar-texto {
+    margin: 0;
+    color: $color-marfil-suave;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__lugar-boton {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+  }
+}
