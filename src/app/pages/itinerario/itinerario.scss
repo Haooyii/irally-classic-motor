@@ -1,0 +1,109 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.itinerario {
+  display: grid;
+  gap: $espacio-3;
+
+  @include escritorio {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+
+  &__bloque {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  &__subtitulo {
+    font-size: 1.5rem;
+  }
+}
+
+.cronograma {
+  display: grid;
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  list-style: none;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: $espacio-2;
+    padding-block: 0.85rem;
+    border-top: 1px solid rgba($color-marfil-suave, 0.15);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  &__hora {
+    font-weight: 500;
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    color: $color-cuero-tan;
+  }
+
+  &__titulo {
+    margin-bottom: 0.15rem;
+    font-size: 1.15rem;
+  }
+
+  &__etiqueta {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0 0.45rem;
+    font-family: $fuente-texto;
+    font-size: 0.8rem;
+    vertical-align: 2px;
+    border-radius: 2px;
+  }
+
+  &__etiqueta--control {
+    background: $color-burdeos;
+  }
+
+  &__etiqueta--tramo {
+    background: $color-verde;
+    border: 1px solid $color-verde-claro;
+  }
+
+  &__texto {
+    margin: 0;
+    font-size: 0.95rem;
+    color: $color-marfil-suave;
+  }
+}
+
+.etapa {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0.2rem $espacio-2;
+  padding: $espacio-2 1.25rem;
+
+  &__numero {
+    grid-row: span 2;
+    font-family: $fuente-titulos;
+    font-size: 1.6rem;
+    color: $color-cuero-tan;
+  }
+
+  &__nombre {
+    font-size: 1.15rem;
+  }
+
+  &__km {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  &__descripcion {
+    grid-column: 2 / 4;
+    margin: 0;
+    font-size: 0.95rem;
+    color: $color-marfil-suave;
+  }
+}

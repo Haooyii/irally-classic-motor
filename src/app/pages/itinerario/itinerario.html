@@ -1,1 +1,50 @@
-<p>itinerario works!</p>
+<div class="pagina contenedor">
+  <header class="seccion__cabecera">
+    <h1 class="seccion__titulo">Programa del sábado</h1>
+    <p class="seccion__subtitulo">
+      Horarios oficiales. Los controles horarios (CH) penalizan cada minuto de adelanto o retraso.
+    </p>
+  </header>
+
+  <div class="itinerario">
+    <!-- Cronograma -->
+    <section class="itinerario__bloque" aria-labelledby="titulo-cronograma">
+      <h2 class="itinerario__subtitulo" id="titulo-cronograma">Cronograma</h2>
+      <ol class="cronograma panel">
+        @for (actividad of actividades(); track actividad.hora) {
+          <li class="cronograma__item">
+            <time class="cronograma__hora">{{ actividad.hora }}</time>
+            <div>
+              <h3 class="cronograma__titulo">
+                {{ actividad.titulo }}
+                @if (actividad.etiqueta) {
+                  <span
+                    class="cronograma__etiqueta"
+                    [class.cronograma__etiqueta--control]="actividad.tipo === 'control'"
+                    [class.cronograma__etiqueta--tramo]="actividad.tipo === 'tramo'"
+                    >{{ actividad.etiqueta }}</span
+                  >
+                }
+              </h3>
+              <p class="cronograma__texto">{{ actividad.descripcion }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <!-- Mapa y etapas -->
+    <section class="itinerario__bloque" aria-labelledby="titulo-etapas">
+      <h2 class="itinerario__subtitulo" id="titulo-etapas">Etapas de la ruta</h2>
+      <app-mapa-ruta />
+      @for (etapa of etapas(); track etapa.numero) {
+        <article class="etapa panel">
+          <span class="etapa__numero">{{ etapa.numero }}</span>
+          <h3 class="etapa__nombre">{{ etapa.nombre }}</h3>
+          <span class="etapa__km">{{ etapa.km }} km</span>
+          <p class="etapa__descripcion">{{ etapa.descripcion }}</p>
+        </article>
+      }
+    </section>
+  </div>
+</div>
