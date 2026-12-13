@@ -1,0 +1,98 @@
+@use 'variables' as *;
+
+// Bloque "boton" con 4 modificadores: cromo, laton, cuero, verde.
+// Las clases --hover, --focus y --active solo se usan en /guia-estilo para enseñar los estados.
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  font: 500 1rem $fuente-texto;
+  white-space: nowrap; // el texto del botón nunca se parte en dos líneas
+  text-decoration: none;
+  border: 1px solid #6f7377;
+  border-radius: $radio-pequeno;
+  cursor: pointer;
+
+  &:active,
+  &--active {
+    transform: translateY(1px);
+  }
+
+  &--focus {
+    outline: 2px solid $color-cromo;
+    outline-offset: 3px;
+  }
+
+  &:disabled,
+  &--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &--cromo {
+    color: $color-tinta;
+    background: linear-gradient(180deg, #f6f7f8, #b3b8bc 55%, #dcdfe1);
+  }
+
+  &--cromo:hover,
+  &--cromo.boton--hover {
+    background: linear-gradient(180deg, #fff, #c4c8cb 55%, #e8eaeb);
+  }
+
+  &--cromo:active,
+  &--cromo.boton--active {
+    background: linear-gradient(180deg, #a9aeb2, #d3d6d8);
+  }
+
+  &--laton {
+    color: $color-tinta;
+    background: linear-gradient(180deg, #ecd29a, $color-laton 55%, #d6b574);
+    border-color: #8a6a32;
+  }
+
+  &--laton:hover,
+  &--laton.boton--hover {
+    background: linear-gradient(180deg, #f5e0b0, #c7a15e 55%, #e2c385);
+  }
+
+  &--laton:active,
+  &--laton.boton--active {
+    background: linear-gradient(180deg, #a88444, #d2b273);
+  }
+
+  &--cuero {
+    color: $color-marfil;
+    background: $color-panel-claro;
+    border-color: $color-cuero-tan;
+  }
+
+  &--cuero:hover,
+  &--cuero.boton--hover {
+    background: #3a2c22;
+  }
+
+  &--cuero:active,
+  &--cuero.boton--active {
+    background: #1f1712;
+  }
+
+  &--verde {
+    color: $color-marfil;
+    background: $color-verde;
+    border-color: $color-verde-claro;
+  }
+
+  &--verde:hover,
+  &--verde.boton--hover {
+    background: $color-verde-claro;
+  }
+
+  &--verde:active,
+  &--verde.boton--active {
+    background: #0b241b;
+  }
+}

@@ -1,0 +1,45 @@
+@use 'variables' as *;
+
+// Bloque "campo": etiqueta + control + mensaje de error
+.campo {
+  display: grid;
+  align-content: start; // si la fila crece, el campo no reparte el hueco entre sus partes
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__etiqueta {
+    font-size: 0.9rem;
+    color: $color-marfil-suave;
+  }
+
+  &__control {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: 400 1rem $fuente-texto;
+    color: $color-marfil;
+    background: $color-cuero-negro;
+    border: 1px solid $color-borde;
+    border-radius: $radio-pequeno;
+
+    &::placeholder {
+      color: #a59a88;
+    }
+  }
+
+  &__control--error {
+    border-color: $color-burdeos-claro;
+  }
+
+  &__obligatorio {
+    color: $color-burdeos-claro;
+  }
+
+  &__error {
+    min-height: 1.4em; // reserva una línea: la caja no crece al aparecer el error
+    margin: 0;
+    font-size: 0.9rem;
+    color: $color-burdeos-claro;
+  }
+}

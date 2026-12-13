@@ -1,1 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
+// Estilos globales: solo importa los parciales
+@use 'styles/base';
+@use 'styles/layout';
+@use 'styles/botones';
+@use 'styles/formularios';

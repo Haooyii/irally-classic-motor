@@ -1,0 +1,66 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque "contenedor": margen lateral y ancho máximo del contenido
+.contenedor {
+  width: 100%;
+  max-width: $ancho-maximo;
+  margin-inline: auto;
+  padding-inline: $espacio-2;
+
+  @include tablet {
+    padding-inline: $espacio-4;
+  }
+
+  &--ancho {
+    max-width: none;
+  }
+}
+
+// Bloque "pagina": separación vertical de las páginas interiores
+.pagina {
+  display: grid;
+  // minmax(0, 1fr): la columna puede encoger por debajo del ancho de su contenido.
+  // Con la columna por defecto, una tabla ancha estiraba toda la página.
+  grid-template-columns: minmax(0, 1fr);
+  gap: $espacio-3;
+  padding-block: 2.5rem 4rem;
+}
+
+// Bloque "seccion": título + subtítulo + contenido
+.seccion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+
+  &__cabecera {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 60ch;
+  }
+
+  &__titulo {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  }
+
+  &__subtitulo {
+    margin: 0;
+    color: $color-marfil-suave;
+  }
+}
+
+// Bloque "panel": cuero con pespunte discontinuo
+.panel {
+  position: relative;
+  background: $color-panel;
+  border-radius: $radio-mediano;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba($color-cuero-tan, 0.55);
+    border-radius: 5px;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+// Mobile-first: los estilos base son para móvil y estos mixins añaden a partir de cada ancho
+
+@mixin movil {
+  @media (min-width: $bp-movil) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin escritorio {
+  @media (min-width: $bp-escritorio) {
+    @content;
+  }
+}
+
+// Textura de madera de nogal (cabecera y banner)
+@mixin madera-nogal($oscuro: $color-nogal) {
+  background:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0 7px,
+      rgba(0, 0, 0, 0.14) 7px 9px,
+      rgba(255, 255, 255, 0.03) 9px 15px
+    ),
+    linear-gradient(180deg, $color-nogal-claro, $oscuro);
+}

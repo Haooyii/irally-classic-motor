@@ -1,0 +1,39 @@
+// COLORES · paleta Salpicadero
+$color-nogal: #3b2416;
+$color-nogal-claro: #4d2f1c;
+$color-cuero-negro: #1a1410;
+$color-panel: #241b15;
+$color-panel-claro: #2e231b;
+$color-cromo: #c9cdd0;
+$color-cromo-oscuro: #8d9296;
+$color-marfil: #efe6d2;
+$color-marfil-suave: #c9bfa9;
+$color-cuero-tan: #b98450;
+$color-laton: #b8924f;
+$color-verde: #12372a;
+$color-verde-claro: #1d5a43;
+$color-burdeos: #6e1a26;
+$color-burdeos-claro: #f08a99; // texto de error legible sobre fondo oscuro
+$color-tinta: #2a1d12; // texto oscuro sobre cromo y latón
+$color-borde: #7a6b5c; // bordes de inputs (contraste 3:1 con el fondo)
+
+// FUENTES
+$fuente-titulos: 'Marcellus', Georgia, serif;
+$fuente-texto: 'Jost', system-ui, sans-serif;
+
+// ESPACIADOS · escala de 8px
+$espacio-1: 0.5rem;
+$espacio-2: 1rem;
+$espacio-3: 1.5rem;
+$espacio-4: 2rem;
+$espacio-5: 3rem;
+
+// FORMA
+$radio-pequeno: 4px;
+$radio-mediano: 8px;
+$ancho-maximo: 1360px;
+
+// BREAKPOINTS
+$bp-movil: 375px;
+$bp-tablet: 768px;
+$bp-escritorio: 1440px;
