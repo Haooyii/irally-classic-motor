@@ -1,1 +1,76 @@
-<p>vehiculos works!</p>
+<div class="pagina contenedor">
+  <header class="seccion__cabecera">
+    <h1 class="seccion__titulo">Vehículos participantes</h1>
+    <p class="seccion__subtitulo">
+      Filtra por categoría, década o modelo. El listado se actualiza mientras escribes.
+    </p>
+  </header>
+
+  <!-- Filtros -->
+  <section class="filtros panel" aria-label="Filtros del catálogo">
+    <div class="campo">
+      <label class="campo__etiqueta" for="busqueda">Buscar marca o modelo</label>
+      <input
+        class="campo__control"
+        id="busqueda"
+        type="search"
+        placeholder="Por ejemplo, Porsche"
+        [value]="busqueda()"
+        (input)="cambiarBusqueda($event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label class="campo__etiqueta" for="decada">Década</label>
+      <select class="campo__control" id="decada" (change)="cambiarDecada($event)">
+        <option value="0" [selected]="decadaSeleccionada() === 0">Todas</option>
+        @for (decada of decadas; track decada) {
+          <option [value]="decada" [selected]="decadaSeleccionada() === decada">
+            Años {{ decada % 100 }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <fieldset class="campo filtros__categorias">
+      <legend class="campo__etiqueta">Categoría</legend>
+      <div class="filtros__chips">
+        @for (categoria of categorias; track categoria) {
+          <button
+            class="filtros__chip"
+            type="button"
+            [class.filtros__chip--activo]="categoriaSeleccionada() === categoria"
+            [attr.aria-pressed]="categoriaSeleccionada() === categoria"
+            (click)="categoriaSeleccionada.set(categoria)"
+          >
+            {{ categoria }}
+          </button>
+        }
+      </div>
+    </fieldset>
+  </section>
+
+  <p class="catalogo__contador" aria-live="polite">
+    {{ vehiculosFiltrados().length }} de {{ totalVehiculos() }} vehículos
+  </p>
+
+  <!-- Listado -->
+  <section class="catalogo" aria-label="Listado de vehículos">
+    @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
+      <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+    } @empty {
+      <div class="catalogo__vacio panel">
+        <p class="catalogo__vacio-texto">
+          Ningún vehículo coincide con estos filtros. Prueba con otra década o categoría.
+        </p>
+        <button
+          class="boton boton--cuero catalogo__vacio-boton"
+          type="button"
+          (click)="limpiarFiltros()"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+    }
+  </section>
+</div>

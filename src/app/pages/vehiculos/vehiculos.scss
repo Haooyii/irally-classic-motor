@@ -1,0 +1,95 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.filtros {
+  display: grid;
+  gap: $espacio-2;
+  padding: 1.25rem 1.4rem;
+
+  @include tablet {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+  }
+
+  @include escritorio {
+    grid-template-columns: 1.3fr 1fr 2fr;
+  }
+
+  &__categorias {
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+
+    @include escritorio {
+      grid-column: auto;
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  &__chip {
+    position: relative;
+    z-index: 1; // por encima del pespunte del panel
+    padding: 0.4rem 0.8rem;
+    font: 500 0.95rem $fuente-texto;
+    color: $color-marfil-suave;
+    background: transparent;
+    border: 1px solid $color-borde;
+    border-radius: $radio-pequeno;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-marfil;
+    }
+  }
+
+  &__chip--activo {
+    color: $color-tinta;
+    background: linear-gradient(180deg, #f6f7f8, #b3b8bc 55%, #dcdfe1);
+    border-color: #6f7377;
+
+    &:hover {
+      color: $color-tinta;
+    }
+  }
+}
+
+.catalogo {
+  display: grid;
+  gap: 1.25rem;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include escritorio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__contador {
+    margin: 0;
+    color: $color-marfil-suave;
+  }
+
+  &__vacio {
+    display: grid;
+    justify-items: center;
+    gap: $espacio-2;
+    padding: $espacio-4;
+    text-align: center;
+    grid-column: 1 / -1;
+  }
+
+  &__vacio-texto {
+    margin: 0;
+  }
+
+  &__vacio-boton {
+    position: relative;
+    z-index: 1;
+  }
+}
